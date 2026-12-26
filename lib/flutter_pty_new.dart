@@ -11,7 +11,10 @@ const _libName = 'flutter_pty_new';
 
 final DynamicLibrary _dylib = () {
   if (Platform.isMacOS || Platform.isIOS) {
-    return DynamicLibrary.open('$_libName.framework/$_libName');
+    // Swift Package Manager links the C sources into the app itself, while
+    // CocoaPods links a framework into it. In both cases the symbols are
+    // already loaded into the process.
+    return DynamicLibrary.process();
   }
   if (Platform.isAndroid || Platform.isLinux) {
     return DynamicLibrary.open('lib$_libName.so');
